@@ -1,4 +1,3 @@
-
 class ApiResponse {
     constructor(
         statusCode,
@@ -12,4 +11,4 @@ class ApiResponse {
     }
 }
 
-module.exports = ApiResponse;
+export default ApiResponse;

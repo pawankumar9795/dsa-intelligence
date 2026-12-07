@@ -1,4 +1,3 @@
-
 const errorMiddleware = (err, req, res, next) => {
     const statusCode = err.statusCode || 500;
 
@@ -9,4 +8,4 @@ const errorMiddleware = (err, req, res, next) => {
     });
 };
 
-module.exports = errorMiddleware;
+export default errorMiddleware;

@@ -1,4 +1,3 @@
-
 const asyncHandler = (requestHandler) => {
     return (req, res, next) => {
         Promise.resolve(
@@ -7,4 +6,4 @@ const asyncHandler = (requestHandler) => {
     };
 };
 
-module.exports = asyncHandler;
+export default asyncHandler;

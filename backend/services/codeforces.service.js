@@ -1,5 +1,4 @@
-
-const ApiError = require("../utils/apiError");
+import ApiError from "../utils/apiError.js";
 
 // Reusable function to call Codeforces API
 const fetchCodeforces = async (url) => {
@@ -7,7 +6,8 @@ const fetchCodeforces = async (url) => {
     const data = await response.json();
 
     if (!response.ok || data.status !== "OK") {
-        const message = data.comment || "Codeforces API request failed";
+        const message =
+            data.comment || "Codeforces API request failed";
 
         if (message.toLowerCase().includes("not found")) {
             throw new ApiError(404, message);
@@ -51,11 +51,13 @@ const getContestHistory = async (handle) => {
         oldRating: contest.oldRating,
         newRating: contest.newRating,
         ratingChange: contest.newRating - contest.oldRating,
-        date: new Date(contest.ratingUpdateTimeSeconds * 1000)
+        date: new Date(
+            contest.ratingUpdateTimeSeconds * 1000
+        )
     }));
 };
 
-// 3. Fetch submissions
+// 3. Fetch user submissions
 const getUserSubmissions = async (handle) => {
     const url = `https://codeforces.com/api/user.status?handle=${encodeURIComponent(handle)}&from=1&count=1000`;
 
@@ -65,13 +67,13 @@ const getUserSubmissions = async (handle) => {
         (submission) => submission.verdict === "OK"
     );
 
-    // Store unique solved problems
     const solvedProblemsMap = new Map();
 
     acceptedSubmissions.forEach((submission) => {
         const problem = submission.problem;
 
-        const problemId = `${problem.contestId ?? "unknown"}-${problem.index ?? problem.name}`;
+        const problemId =
+            `${problem.contestId ?? "unknown"}-${problem.index ?? problem.name}`;
 
         if (!solvedProblemsMap.has(problemId)) {
             solvedProblemsMap.set(problemId, {
@@ -111,7 +113,7 @@ const getUserSubmissions = async (handle) => {
     };
 };
 
-module.exports = {
+export {
     getUserProfile,
     getContestHistory,
     getUserSubmissions

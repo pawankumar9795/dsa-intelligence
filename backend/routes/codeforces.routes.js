@@ -1,19 +1,17 @@
+import express from "express";
 
-const express = require("express");
-
-const router = express.Router();
-
-const {
+import {
     getProfile,
     getContests,
     getSubmissions
-} = require("../controllers/codeforces.controller");
+} from "../controllers/codeforces.controller.js";
 
-// Codeforces API routes
+const router = express.Router();
+
 router.get("/:handle", getProfile);
 
 router.get("/:handle/contests", getContests);
 
 router.get("/:handle/submissions", getSubmissions);
 
-module.exports = router;
+export default router;

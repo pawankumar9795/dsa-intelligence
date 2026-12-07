@@ -1,20 +1,16 @@
+import express from "express";
+import cors from "cors";
 
-const express = require("express");
-const cors = require("cors");
-
-// Import routes
-const codeforcesRoutes = require("./routes/codeforces.routes");
-
-// Import error middleware
-const errorMiddleware = require("./middlewares/error.middleware");
+import codeforcesRoutes from "./routes/codeforces.routes.js";
+import errorMiddleware from "./middlewares/error.middleware.js";
 
 const app = express();
 
-// 1. Global middlewares
+// Global middlewares
 app.use(cors());
 app.use(express.json());
 
-// 2. Health check route
+// Health check
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
@@ -22,10 +18,10 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// 3. Register Codeforces routes
+// Codeforces routes
 app.use("/api/codeforces", codeforcesRoutes);
 
-// 4. Centralized error handling
+// Centralized error handling
 app.use(errorMiddleware);
 
-module.exports = app;
+export default app;

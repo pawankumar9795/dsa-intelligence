@@ -1,12 +1,12 @@
+import asyncHandler from "../utils/asyncHandler.js";
+import ApiResponse from "../utils/apiResponse.js";
 
-const asyncHandler = require("../utils/asyncHandler");
-const ApiResponse = require("../utils/apiResponse");
-
-const {
+import {
     getUserProfile,
     getContestHistory,
     getUserSubmissions
-} = require("../services/codeforces.service");
+} from "../services/codeforces.service.js";
+
 
 // GET /api/codeforces/:handle
 const getProfile = asyncHandler(async (req, res) => {
@@ -60,7 +60,7 @@ const getSubmissions = asyncHandler(async (req, res) => {
     );
 });
 
-module.exports = {
+export {
     getProfile,
     getContests,
     getSubmissions
